@@ -1,6 +1,6 @@
-import glob
-n,=glob.glob('/input/*');t=open(n).read().split()[::-1];p=t.pop;p();o=open(f'/output/{n[7:-2]}out','w')
-while t:
- r=int(p());p();d={x+y*1j:c for y in range(r)for x,c in enumerate(p())};*_,e,s=sorted(d,key=d.get);f,a={s},0
- while f and e not in f:a+=1;f={z+v for z in f for v in(1,-1,1j,-1j)if d.pop(z+v,'#')>'#'}
- print(a*(e in f)or-1,file=o)
+import glob,re
+n,=glob.glob('/input/*');o=open(n.replace('in','out'),'w')
+for g in re.split('\d+ \d+',open(n).read())[1:]:
+ w=g.find('\n',1);m=sum(1<<i for i,c in enumerate(g)if c>'#');f,t=[1<<g.find(c)for c in'SE'];a=0
+ while f and not f&t:a+=1;f=(f<<1|f>>1|f<<w|f>>w)&m;m-=f
+ print(a if f&t else-1,file=o)
